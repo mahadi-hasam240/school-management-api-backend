@@ -1,0 +1,68 @@
+server:
+  port: 8099
+
+spring:
+  flyway:
+    enabled: false
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    baseline-version: 0
+    table: flyway_schema_history_cfg
+    validate-migration-naming: true
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres?currentSchema=tabligbd
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      # HIGH-PERFORMANCE SETTINGS FOR LARGE BATCH INSERTS
+      maximum-pool-size: 30
+      minimum-idle: 10
+      connection-timeout: 500
+      validation-timeout: 500
+      idle-timeout: 900000
+      max-lifetime: 540000
+      connection-test-query: "SELECT 1"
+      leak-detection-threshold: 60000
+      auto-commit: false
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    show-sql: false
+    open-in-view: false
+    properties:
+      hibernate:
+        # Use ONE of these depending on your Hibernate version:
+        # dialect: org.hibernate.dialect.PostgreSQLDialect
+        jdbc:
+          batch_size: 500
+          fetch_size: 10000
+          batch_versioned_data: true
+        order_inserts: true
+        order_updates: true
+
+    sql:
+      init:
+        mode: never
+
+# ===============================
+# = Logging Configuration
+# ===============================
+logging:
+  level:
+    root: INFO
+    com.business.tabligbd: INFO
+    org.springframework.web: WARN
+    org.springframework.data: WARN
+    org.hibernate: WARN
+    org.flywaydb: DEBUG
+    org.flywaydb.core: DEBUG
+  file:
+    path: logs
+    max-size: 100MB
+    max-history: 10
+

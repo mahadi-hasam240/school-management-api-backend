@@ -1,0 +1,5 @@
+spring:
+  profiles:
+    active: ${ACTIVE_PROFILE:alpha}
+  application:
+    name: tabligbd-api-service
