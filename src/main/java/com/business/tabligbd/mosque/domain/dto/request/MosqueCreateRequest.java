@@ -16,6 +16,7 @@ public record MosqueCreateRequest(
         @NotBlank String address,
         @Size(max = 120) String city,
         @Size(max = 120) String district,
+        @Size(max = 120) String halka,
         String description,
         @Size(max = 180) String imam,
         @Size(max = 40) String phoneNumber,

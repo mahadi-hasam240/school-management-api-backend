@@ -5,8 +5,10 @@ import com.business.tabligbd.mosque.domain.dto.response.MosqueResponse;
 import com.business.tabligbd.mosque.domain.entity.Mosque;
 import com.business.tabligbd.mosque.mapper.MosqueMapper;
 import com.business.tabligbd.mosque.repository.MosqueRepository;
+import com.business.tabligbd.mosque.repository.MosqueSpecification;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.data.domain.*;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -34,10 +36,9 @@ public class MosqueService {
     }
 
     @Transactional(readOnly = true)
-    public Page<MosqueResponse> list(String q, String district, String city, Pageable pageable) {
-        // Simple start: use repository.findAll(pageable)
-        // Next step: add Specifications for q/district/city filtering
-        return mosqueRepository.findAll(pageable).map(MosqueMapper::toResponse);
+    public Page<MosqueResponse> search(String q, String district, String halka, String city, Pageable pageable) {
+        Specification<Mosque> spec = MosqueSpecification.buildSearchSpec(q, district, halka, city);
+        return mosqueRepository.findAll(spec, pageable).map(MosqueMapper::toResponse);
     }
 
     @Transactional

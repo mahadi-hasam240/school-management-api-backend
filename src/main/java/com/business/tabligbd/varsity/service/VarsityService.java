@@ -7,8 +7,10 @@ import com.business.tabligbd.varsity.domain.dto.response.VarsityResponse;
 import com.business.tabligbd.varsity.domain.entity.Varsity;
 import com.business.tabligbd.varsity.mapper.VarsityMapper;
 import com.business.tabligbd.varsity.repository.VarsityRepository;
+import com.business.tabligbd.varsity.repository.VarsitySpecification;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -36,10 +38,9 @@ public class VarsityService {
     }
 
     @Transactional(readOnly = true)
-    public Page<VarsityResponse> list(String q, String districtId, Pageable pageable) {
-        // Simple implementation: use repository.findAll(pageable)
-        // Future enhancement: add Specifications for q/districtId filtering
-        return varsityRepository.findAll(pageable).map(VarsityMapper::toResponse);
+    public Page<VarsityResponse> search(String q, String districtId, Pageable pageable) {
+        Specification<Varsity> spec = VarsitySpecification.buildSearchSpec(q, districtId);
+        return varsityRepository.findAll(spec, pageable).map(VarsityMapper::toResponse);
     }
 
     @Transactional

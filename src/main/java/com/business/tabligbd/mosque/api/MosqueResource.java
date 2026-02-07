@@ -35,9 +35,10 @@ public class MosqueResource {
     }
 
     @GetMapping
-    public ResponseEntity<ApiResponse<Page<MosqueResponse>>> list(
+    public ResponseEntity<ApiResponse<Page<MosqueResponse>>> search(
             @RequestParam(required = false) String q,
             @RequestParam(required = false) String district,
+            @RequestParam(required = false) String halka,
             @RequestParam(required = false) String city,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size,
@@ -47,7 +48,24 @@ public class MosqueResource {
         if (sort.endsWith(",asc")) s = s.ascending(); else s = s.descending();
 
         Pageable pageable = PageRequest.of(page, size, s);
-        return ResponseEntity.ok(ApiResponseBuilder.success(mosqueService.list(q, district, city, pageable)));
+        return ResponseEntity.ok(ApiResponseBuilder.success(mosqueService.search(q, district, halka, city, pageable)));
+    }
+
+    @GetMapping("/search")
+    public ResponseEntity<ApiResponse<Page<MosqueResponse>>> searchMosques(
+            @RequestParam(required = false) String q,
+            @RequestParam(required = false) String district,
+            @RequestParam(required = false) String halka,
+            @RequestParam(required = false) String city,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size,
+            @RequestParam(defaultValue = "id,desc") String sort
+    ) {
+        Sort s = Sort.by(sort.split(",")[0]);
+        if (sort.endsWith(",asc")) s = s.ascending(); else s = s.descending();
+
+        Pageable pageable = PageRequest.of(page, size, s);
+        return ResponseEntity.ok(ApiResponseBuilder.success(mosqueService.search(q, district, halka, city, pageable)));
     }
 
     @DeleteMapping("/{id}")

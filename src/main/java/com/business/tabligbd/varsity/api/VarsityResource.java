@@ -37,7 +37,7 @@ public class VarsityResource {
     }
 
     @GetMapping
-    public ResponseEntity<ApiResponse<Page<VarsityResponse>>> list(
+    public ResponseEntity<ApiResponse<Page<VarsityResponse>>> search(
             @RequestParam(required = false) String q,
             @RequestParam(required = false) String districtId,
             @RequestParam(defaultValue = "0") int page,
@@ -48,7 +48,22 @@ public class VarsityResource {
         if (sort.endsWith(",asc")) s = s.ascending(); else s = s.descending();
 
         Pageable pageable = PageRequest.of(page, size, s);
-        return ResponseEntity.ok(ApiResponseBuilder.success(varsityService.list(q, districtId, pageable)));
+        return ResponseEntity.ok(ApiResponseBuilder.success(varsityService.search(q, districtId, pageable)));
+    }
+
+    @GetMapping("/search")
+    public ResponseEntity<ApiResponse<Page<VarsityResponse>>> searchVarsities(
+            @RequestParam(required = false) String q,
+            @RequestParam(required = false) String districtId,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size,
+            @RequestParam(defaultValue = "id,desc") String sort
+    ) {
+        Sort s = Sort.by(sort.split(",")[0]);
+        if (sort.endsWith(",asc")) s = s.ascending(); else s = s.descending();
+
+        Pageable pageable = PageRequest.of(page, size, s);
+        return ResponseEntity.ok(ApiResponseBuilder.success(varsityService.search(q, districtId, pageable)));
     }
 
     @PutMapping("/{id}")

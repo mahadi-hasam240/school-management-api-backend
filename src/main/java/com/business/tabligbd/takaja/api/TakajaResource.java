@@ -13,9 +13,12 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.time.LocalDateTime;
 
 @RestController
 @RequiredArgsConstructor
@@ -37,9 +40,11 @@ public class TakajaResource {
     }
 
     @GetMapping
-    public ResponseEntity<ApiResponse<Page<TakajaResponse>>> list(
+    public ResponseEntity<ApiResponse<Page<TakajaResponse>>> search(
             @RequestParam(required = false) String q,
             @RequestParam(required = false) String type,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime dateFrom,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime dateTo,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size,
             @RequestParam(defaultValue = "id,desc") String sort
@@ -48,7 +53,24 @@ public class TakajaResource {
         if (sort.endsWith(",asc")) s = s.ascending(); else s = s.descending();
 
         Pageable pageable = PageRequest.of(page, size, s);
-        return ResponseEntity.ok(ApiResponseBuilder.success(takajaService.list(q, type, pageable)));
+        return ResponseEntity.ok(ApiResponseBuilder.success(takajaService.search(q, type, dateFrom, dateTo, pageable)));
+    }
+
+    @GetMapping("/search")
+    public ResponseEntity<ApiResponse<Page<TakajaResponse>>> searchTakajas(
+            @RequestParam(required = false) String q,
+            @RequestParam(required = false) String type,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime dateFrom,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime dateTo,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size,
+            @RequestParam(defaultValue = "id,desc") String sort
+    ) {
+        Sort s = Sort.by(sort.split(",")[0]);
+        if (sort.endsWith(",asc")) s = s.ascending(); else s = s.descending();
+
+        Pageable pageable = PageRequest.of(page, size, s);
+        return ResponseEntity.ok(ApiResponseBuilder.success(takajaService.search(q, type, dateFrom, dateTo, pageable)));
     }
 
     @PutMapping("/{id}")

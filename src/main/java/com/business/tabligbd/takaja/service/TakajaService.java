@@ -7,10 +7,14 @@ import com.business.tabligbd.takaja.domain.dto.response.TakajaResponse;
 import com.business.tabligbd.takaja.domain.entity.Takaja;
 import com.business.tabligbd.takaja.mapper.TakajaMapper;
 import com.business.tabligbd.takaja.repository.TakajaRepository;
+import com.business.tabligbd.takaja.repository.TakajaSpecification;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDateTime;
 
 @Service
 public class TakajaService {
@@ -36,10 +40,9 @@ public class TakajaService {
     }
 
     @Transactional(readOnly = true)
-    public Page<TakajaResponse> list(String q, String type, Pageable pageable) {
-        // Simple implementation: use repository.findAll(pageable)
-        // Future enhancement: add Specifications for q/type filtering
-        return takajaRepository.findAll(pageable).map(TakajaMapper::toResponse);
+    public Page<TakajaResponse> search(String q, String type, LocalDateTime dateFrom, LocalDateTime dateTo, Pageable pageable) {
+        Specification<Takaja> spec = TakajaSpecification.buildSearchSpec(q, type, dateFrom, dateTo);
+        return takajaRepository.findAll(spec, pageable).map(TakajaMapper::toResponse);
     }
 
     @Transactional
