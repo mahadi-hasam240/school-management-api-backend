@@ -1,5 +1,7 @@
 package com.business.tabligbd.mosque.domain.entity;
 
+import com.business.tabligbd.bdGeoLocation.domain.entity.BdWard;
+import com.business.tabligbd.bdGeoLocation.domain.entity.GeoLocation;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -60,6 +62,10 @@ public class Mosque extends BaseEntity{
 
     @OneToMany(mappedBy = "mosque", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<MosqueFacility> facilities = new ArrayList<>();
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "geo_location_id")
+    private GeoLocation geoLocation;
 
     // ----- convenience setters to keep both sides in sync -----
     public void setPrayerTimes(MosquePrayerTimes pt) {
