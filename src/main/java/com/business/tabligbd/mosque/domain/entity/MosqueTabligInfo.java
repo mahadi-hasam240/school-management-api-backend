@@ -3,6 +3,7 @@ package com.business.tabligbd.mosque.domain.entity;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+
 @Entity
 @Table(name = "mosque_tabligh_info")
 @Getter
