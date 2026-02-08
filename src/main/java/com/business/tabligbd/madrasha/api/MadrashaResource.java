@@ -2,6 +2,7 @@ package com.business.tabligbd.madrasha.api;
 
 import com.business.tabligbd.common.builder.ApiResponseBuilder;
 import com.business.tabligbd.common.response.ApiResponse;
+import com.business.tabligbd.common.response.PaginatedResponse;
 import com.business.tabligbd.madrasha.domain.dto.request.MadrashaCreateRequest;
 import com.business.tabligbd.madrasha.domain.dto.request.MadrashaUpdateRequest;
 import com.business.tabligbd.madrasha.domain.dto.response.MadrashaResponse;
@@ -37,7 +38,7 @@ public class MadrashaResource {
     }
 
     @GetMapping
-    public ResponseEntity<ApiResponse<Page<MadrashaResponse>>> search(
+    public ResponseEntity<ApiResponse<PaginatedResponse<MadrashaResponse>>> search(
             @RequestParam(required = false) String q,
             @RequestParam(required = false) String districtId,
             @RequestParam(defaultValue = "0") int page,
@@ -48,11 +49,11 @@ public class MadrashaResource {
         if (sort.endsWith(",asc")) s = s.ascending(); else s = s.descending();
 
         Pageable pageable = PageRequest.of(page, size, s);
-        return ResponseEntity.ok(ApiResponseBuilder.success(madrashaService.search(q, districtId, pageable)));
+        return ResponseEntity.ok(ApiResponseBuilder.successPaginated(madrashaService.search(q, districtId, pageable)));
     }
 
     @GetMapping("/search")
-    public ResponseEntity<ApiResponse<Page<MadrashaResponse>>> searchMadrashas(
+    public ResponseEntity<ApiResponse<PaginatedResponse<MadrashaResponse>>> searchMadrashas(
             @RequestParam(required = false) String q,
             @RequestParam(required = false) String districtId,
             @RequestParam(defaultValue = "0") int page,
@@ -63,7 +64,7 @@ public class MadrashaResource {
         if (sort.endsWith(",asc")) s = s.ascending(); else s = s.descending();
 
         Pageable pageable = PageRequest.of(page, size, s);
-        return ResponseEntity.ok(ApiResponseBuilder.success(madrashaService.search(q, districtId, pageable)));
+        return ResponseEntity.ok(ApiResponseBuilder.successPaginated(madrashaService.search(q, districtId, pageable)));
     }
 
     @PutMapping("/{id}")

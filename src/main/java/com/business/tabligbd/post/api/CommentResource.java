@@ -2,6 +2,7 @@ package com.business.tabligbd.post.api;
 
 import com.business.tabligbd.common.builder.ApiResponseBuilder;
 import com.business.tabligbd.common.response.ApiResponse;
+import com.business.tabligbd.common.response.PaginatedResponse;
 import com.business.tabligbd.post.domain.dto.request.CreateCommentRequest;
 import com.business.tabligbd.post.domain.dto.response.CommentResponse;
 import com.business.tabligbd.post.service.CommentService;
@@ -35,7 +36,7 @@ public class CommentResource {
     }
 
     @GetMapping
-    public ResponseEntity<ApiResponse<Page<CommentResponse>>> getComments(
+    public ResponseEntity<ApiResponse<PaginatedResponse<CommentResponse>>> getComments(
             @RequestParam(required = false) Long postId,
             @RequestParam(required = false) String userId,
             @RequestParam(defaultValue = "0") int page,
@@ -54,7 +55,7 @@ public class CommentResource {
             throw new IllegalArgumentException("Either postId or userId must be provided");
         }
 
-        return ResponseEntity.ok(ApiResponseBuilder.success(comments));
+        return ResponseEntity.ok(ApiResponseBuilder.successPaginated(comments));
     }
 
     @DeleteMapping("/{id}")

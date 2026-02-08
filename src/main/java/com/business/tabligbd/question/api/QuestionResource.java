@@ -2,6 +2,7 @@ package com.business.tabligbd.question.api;
 
 import com.business.tabligbd.common.builder.ApiResponseBuilder;
 import com.business.tabligbd.common.response.ApiResponse;
+import com.business.tabligbd.common.response.PaginatedResponse;
 import com.business.tabligbd.question.domain.dto.request.AnswerQuestionRequest;
 import com.business.tabligbd.question.domain.dto.request.CreateQuestionRequest;
 import com.business.tabligbd.question.domain.dto.request.UpdateQuestionRequest;
@@ -46,7 +47,7 @@ public class QuestionResource {
      * Supports: userId, status, category, answeredOnly
      */
     @GetMapping
-    public ResponseEntity<ApiResponse<Page<QuestionResponse>>> getAll(
+    public ResponseEntity<ApiResponse<PaginatedResponse<QuestionResponse>>> getAll(
             @RequestParam(required = false) String userId,
             @RequestParam(required = false) String status,
             @RequestParam(required = false) String category,
@@ -79,14 +80,14 @@ public class QuestionResource {
             result = questionService.getAll(pageable);
         }
 
-        return ResponseEntity.ok(ApiResponseBuilder.success(result));
+        return ResponseEntity.ok(ApiResponseBuilder.successPaginated(result));
     }
 
     /**
      * Get all answered questions, optionally by category.
      */
     @GetMapping("/answered")
-    public ResponseEntity<ApiResponse<Page<QuestionResponse>>> getAnswered(
+    public ResponseEntity<ApiResponse<PaginatedResponse<QuestionResponse>>> getAnswered(
             @RequestParam(required = false) String category,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size
@@ -100,26 +101,26 @@ public class QuestionResource {
             result = questionService.getAnswered(pageable);
         }
 
-        return ResponseEntity.ok(ApiResponseBuilder.success(result));
+        return ResponseEntity.ok(ApiResponseBuilder.successPaginated(result));
     }
 
     /**
      * Get all pending questions (for admin/scholar view).
      */
     @GetMapping("/pending")
-    public ResponseEntity<ApiResponse<Page<QuestionResponse>>> getPending(
+    public ResponseEntity<ApiResponse<PaginatedResponse<QuestionResponse>>> getPending(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size
     ) {
         Pageable pageable = PageRequest.of(page, size);
-        return ResponseEntity.ok(ApiResponseBuilder.success(questionService.getPending(pageable)));
+        return ResponseEntity.ok(ApiResponseBuilder.successPaginated(questionService.getPending(pageable)));
     }
 
     /**
      * Search questions by keyword, optionally filter by category or answered-only.
      */
     @GetMapping("/search")
-    public ResponseEntity<ApiResponse<Page<QuestionResponse>>> search(
+    public ResponseEntity<ApiResponse<PaginatedResponse<QuestionResponse>>> search(
             @RequestParam(required = false) String keyword,
             @RequestParam(required = false) String category,
             @RequestParam(defaultValue = "false") boolean answeredOnly,
@@ -127,7 +128,7 @@ public class QuestionResource {
             @RequestParam(defaultValue = "10") int size
     ) {
         Pageable pageable = PageRequest.of(page, size);
-        return ResponseEntity.ok(ApiResponseBuilder.success(
+        return ResponseEntity.ok(ApiResponseBuilder.successPaginated(
                 questionService.search(keyword, category, answeredOnly, pageable)));
     }
 

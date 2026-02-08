@@ -2,6 +2,7 @@ package com.business.tabligbd.varsity.api;
 
 import com.business.tabligbd.common.builder.ApiResponseBuilder;
 import com.business.tabligbd.common.response.ApiResponse;
+import com.business.tabligbd.common.response.PaginatedResponse;
 import com.business.tabligbd.varsity.domain.dto.request.VarsityCreateRequest;
 import com.business.tabligbd.varsity.domain.dto.request.VarsityUpdateRequest;
 import com.business.tabligbd.varsity.domain.dto.response.VarsityResponse;
@@ -37,7 +38,7 @@ public class VarsityResource {
     }
 
     @GetMapping
-    public ResponseEntity<ApiResponse<Page<VarsityResponse>>> search(
+    public ResponseEntity<ApiResponse<PaginatedResponse<VarsityResponse>>> search(
             @RequestParam(required = false) String q,
             @RequestParam(required = false) String districtId,
             @RequestParam(defaultValue = "0") int page,
@@ -48,11 +49,11 @@ public class VarsityResource {
         if (sort.endsWith(",asc")) s = s.ascending(); else s = s.descending();
 
         Pageable pageable = PageRequest.of(page, size, s);
-        return ResponseEntity.ok(ApiResponseBuilder.success(varsityService.search(q, districtId, pageable)));
+        return ResponseEntity.ok(ApiResponseBuilder.successPaginated(varsityService.search(q, districtId, pageable)));
     }
 
     @GetMapping("/search")
-    public ResponseEntity<ApiResponse<Page<VarsityResponse>>> searchVarsities(
+    public ResponseEntity<ApiResponse<PaginatedResponse<VarsityResponse>>> searchVarsities(
             @RequestParam(required = false) String q,
             @RequestParam(required = false) String districtId,
             @RequestParam(defaultValue = "0") int page,
@@ -63,7 +64,7 @@ public class VarsityResource {
         if (sort.endsWith(",asc")) s = s.ascending(); else s = s.descending();
 
         Pageable pageable = PageRequest.of(page, size, s);
-        return ResponseEntity.ok(ApiResponseBuilder.success(varsityService.search(q, districtId, pageable)));
+        return ResponseEntity.ok(ApiResponseBuilder.successPaginated(varsityService.search(q, districtId, pageable)));
     }
 
     @PutMapping("/{id}")

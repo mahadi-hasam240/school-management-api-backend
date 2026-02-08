@@ -2,13 +2,13 @@ package com.business.tabligbd.mosque.api;
 
 import com.business.tabligbd.common.builder.ApiResponseBuilder;
 import com.business.tabligbd.common.response.ApiResponse;
+import com.business.tabligbd.common.response.PaginatedResponse;
 import com.business.tabligbd.mosque.domain.dto.request.MosqueCreateRequest;
 import com.business.tabligbd.mosque.domain.dto.response.MosqueResponse;
 import com.business.tabligbd.mosque.service.MosqueService;
 import com.business.tabligbd.mosque.utils.AppUtils;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -35,7 +35,7 @@ public class MosqueResource {
     }
 
     @GetMapping
-    public ResponseEntity<ApiResponse<Page<MosqueResponse>>> search(
+    public ResponseEntity<ApiResponse<PaginatedResponse<MosqueResponse>>> search(
             @RequestParam(required = false) String q,
             @RequestParam(required = false) String district,
             @RequestParam(required = false) String halka,
@@ -48,11 +48,11 @@ public class MosqueResource {
         if (sort.endsWith(",asc")) s = s.ascending(); else s = s.descending();
 
         Pageable pageable = PageRequest.of(page, size, s);
-        return ResponseEntity.ok(ApiResponseBuilder.success(mosqueService.search(q, district, halka, city, pageable)));
+        return ResponseEntity.ok(ApiResponseBuilder.successPaginated(mosqueService.search(q, district, halka, city, pageable)));
     }
 
     @GetMapping("/search")
-    public ResponseEntity<ApiResponse<Page<MosqueResponse>>> searchMosques(
+    public ResponseEntity<ApiResponse<PaginatedResponse<MosqueResponse>>> searchMosques(
             @RequestParam(required = false) String q,
             @RequestParam(required = false) String district,
             @RequestParam(required = false) String halka,
@@ -65,7 +65,7 @@ public class MosqueResource {
         if (sort.endsWith(",asc")) s = s.ascending(); else s = s.descending();
 
         Pageable pageable = PageRequest.of(page, size, s);
-        return ResponseEntity.ok(ApiResponseBuilder.success(mosqueService.search(q, district, halka, city, pageable)));
+        return ResponseEntity.ok(ApiResponseBuilder.successPaginated(mosqueService.search(q, district, halka, city, pageable)));
     }
 
     @DeleteMapping("/{id}")

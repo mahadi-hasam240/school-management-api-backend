@@ -2,6 +2,7 @@ package com.business.tabligbd.khuruj.api;
 
 import com.business.tabligbd.common.builder.ApiResponseBuilder;
 import com.business.tabligbd.common.response.ApiResponse;
+import com.business.tabligbd.common.response.PaginatedResponse;
 import com.business.tabligbd.khuruj.domain.dto.request.CreateKhurujRequest;
 import com.business.tabligbd.khuruj.domain.dto.request.UpdateKhurujRequest;
 import com.business.tabligbd.khuruj.domain.dto.response.KhurujResponse;
@@ -40,7 +41,7 @@ public class KhurujResource {
     }
 
     @GetMapping
-    public ResponseEntity<ApiResponse<Page<KhurujResponse>>> getAll(
+    public ResponseEntity<ApiResponse<PaginatedResponse<KhurujResponse>>> getAll(
             @RequestParam(required = false) String type,
             @RequestParam(required = false) String district,
             @RequestParam(required = false) String halka,
@@ -79,18 +80,18 @@ public class KhurujResource {
             result = khurujService.getAll(pageable);
         }
 
-        return ResponseEntity.ok(ApiResponseBuilder.success(result));
+        return ResponseEntity.ok(ApiResponseBuilder.successPaginated(result));
     }
 
     @GetMapping("/search")
-    public ResponseEntity<ApiResponse<Page<KhurujResponse>>> search(
+    public ResponseEntity<ApiResponse<PaginatedResponse<KhurujResponse>>> search(
             @RequestParam(required = false) String keyword,
             @RequestParam(required = false) String type,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size
     ) {
         Pageable pageable = PageRequest.of(page, size);
-        return ResponseEntity.ok(ApiResponseBuilder.success(
+        return ResponseEntity.ok(ApiResponseBuilder.successPaginated(
                 khurujService.search(keyword, type, pageable)));
     }
 

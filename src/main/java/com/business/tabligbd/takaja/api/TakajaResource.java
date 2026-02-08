@@ -2,6 +2,7 @@ package com.business.tabligbd.takaja.api;
 
 import com.business.tabligbd.common.builder.ApiResponseBuilder;
 import com.business.tabligbd.common.response.ApiResponse;
+import com.business.tabligbd.common.response.PaginatedResponse;
 import com.business.tabligbd.takaja.domain.dto.request.TakajaCreateRequest;
 import com.business.tabligbd.takaja.domain.dto.request.TakajaUpdateRequest;
 import com.business.tabligbd.takaja.domain.dto.response.TakajaResponse;
@@ -40,7 +41,7 @@ public class TakajaResource {
     }
 
     @GetMapping
-    public ResponseEntity<ApiResponse<Page<TakajaResponse>>> search(
+    public ResponseEntity<ApiResponse<PaginatedResponse<TakajaResponse>>> search(
             @RequestParam(required = false) String q,
             @RequestParam(required = false) String type,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime dateFrom,
@@ -53,11 +54,11 @@ public class TakajaResource {
         if (sort.endsWith(",asc")) s = s.ascending(); else s = s.descending();
 
         Pageable pageable = PageRequest.of(page, size, s);
-        return ResponseEntity.ok(ApiResponseBuilder.success(takajaService.search(q, type, dateFrom, dateTo, pageable)));
+        return ResponseEntity.ok(ApiResponseBuilder.successPaginated(takajaService.search(q, type, dateFrom, dateTo, pageable)));
     }
 
     @GetMapping("/search")
-    public ResponseEntity<ApiResponse<Page<TakajaResponse>>> searchTakajas(
+    public ResponseEntity<ApiResponse<PaginatedResponse<TakajaResponse>>> searchTakajas(
             @RequestParam(required = false) String q,
             @RequestParam(required = false) String type,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime dateFrom,
@@ -70,7 +71,7 @@ public class TakajaResource {
         if (sort.endsWith(",asc")) s = s.ascending(); else s = s.descending();
 
         Pageable pageable = PageRequest.of(page, size, s);
-        return ResponseEntity.ok(ApiResponseBuilder.success(takajaService.search(q, type, dateFrom, dateTo, pageable)));
+        return ResponseEntity.ok(ApiResponseBuilder.successPaginated(takajaService.search(q, type, dateFrom, dateTo, pageable)));
     }
 
     @PutMapping("/{id}")

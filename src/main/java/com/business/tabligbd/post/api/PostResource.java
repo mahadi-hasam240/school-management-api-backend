@@ -2,6 +2,7 @@ package com.business.tabligbd.post.api;
 
 import com.business.tabligbd.common.builder.ApiResponseBuilder;
 import com.business.tabligbd.common.response.ApiResponse;
+import com.business.tabligbd.common.response.PaginatedResponse;
 import com.business.tabligbd.post.domain.dto.request.CreatePostRequest;
 import com.business.tabligbd.post.domain.dto.request.UpdatePostRequest;
 import com.business.tabligbd.post.domain.dto.response.PostResponse;
@@ -47,7 +48,7 @@ public class PostResource {
     }
 
     @GetMapping
-    public ResponseEntity<ApiResponse<Page<PostResponse>>> getAllPosts(
+    public ResponseEntity<ApiResponse<PaginatedResponse<PostResponse>>> getAllPosts(
             @RequestParam(required = false) String userId,
             @RequestParam(required = false) String halkaId,
             @RequestParam(required = false) String feedFor,
@@ -71,7 +72,7 @@ public class PostResource {
             posts = postService.getAllPublicPosts(pageable);
         }
 
-        return ResponseEntity.ok(ApiResponseBuilder.success(posts));
+        return ResponseEntity.ok(ApiResponseBuilder.successPaginated(posts));
     }
 
     @PutMapping("/{id}")
@@ -90,7 +91,7 @@ public class PostResource {
     }
 
     @GetMapping("/search")
-    public ResponseEntity<ApiResponse<Page<PostResponse>>> searchPosts(
+    public ResponseEntity<ApiResponse<PaginatedResponse<PostResponse>>> searchPosts(
             @RequestParam(required = false) String keyword,
             @RequestParam(required = false) String userHalkaId,
             @RequestParam(defaultValue = "0") int page,
@@ -98,6 +99,6 @@ public class PostResource {
     ) {
         Pageable pageable = PageRequest.of(page, size);
         Page<PostResponse> posts = postService.searchPosts(keyword, userHalkaId, pageable);
-        return ResponseEntity.ok(ApiResponseBuilder.success(posts));
+        return ResponseEntity.ok(ApiResponseBuilder.successPaginated(posts));
     }
 }

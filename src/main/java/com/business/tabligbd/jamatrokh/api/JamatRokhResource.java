@@ -2,6 +2,7 @@ package com.business.tabligbd.jamatrokh.api;
 
 import com.business.tabligbd.common.builder.ApiResponseBuilder;
 import com.business.tabligbd.common.response.ApiResponse;
+import com.business.tabligbd.common.response.PaginatedResponse;
 import com.business.tabligbd.jamatrokh.domain.dto.request.CreateJamatRokhRequest;
 import com.business.tabligbd.jamatrokh.domain.dto.request.UpdateJamatRokhRequest;
 import com.business.tabligbd.jamatrokh.domain.dto.request.UpdateStatusRequest;
@@ -38,7 +39,7 @@ public class JamatRokhResource {
     }
 
     @GetMapping
-    public ResponseEntity<ApiResponse<Page<JamatRokhResponse>>> getAll(
+    public ResponseEntity<ApiResponse<PaginatedResponse<JamatRokhResponse>>> getAll(
             @RequestParam(required = false) String requestedBy,
             @RequestParam(required = false) String status,
             @RequestParam(required = false) String fromMasjidId,
@@ -73,18 +74,18 @@ public class JamatRokhResource {
             result = jamatRokhService.getAll(pageable);
         }
 
-        return ResponseEntity.ok(ApiResponseBuilder.success(result));
+        return ResponseEntity.ok(ApiResponseBuilder.successPaginated(result));
     }
 
     @GetMapping("/search")
-    public ResponseEntity<ApiResponse<Page<JamatRokhResponse>>> search(
+    public ResponseEntity<ApiResponse<PaginatedResponse<JamatRokhResponse>>> search(
             @RequestParam(required = false) String keyword,
             @RequestParam(required = false) String status,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size
     ) {
         Pageable pageable = PageRequest.of(page, size);
-        return ResponseEntity.ok(ApiResponseBuilder.success(
+        return ResponseEntity.ok(ApiResponseBuilder.successPaginated(
                 jamatRokhService.search(keyword, status, pageable)));
     }
 
