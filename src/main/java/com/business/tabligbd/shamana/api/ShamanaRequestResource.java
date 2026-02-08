@@ -16,10 +16,12 @@ import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
 @RequiredArgsConstructor
 @RequestMapping(AppUtils.BASE_URL + "/shamana-requests")
+@Tag(name = "Shamana - Rental Request", description = "সামানা ভাড়ার আবেদন ও অনুমোদন APIs")
 public class ShamanaRequestResource {
 
     private final ShamanaRequestService requestService;

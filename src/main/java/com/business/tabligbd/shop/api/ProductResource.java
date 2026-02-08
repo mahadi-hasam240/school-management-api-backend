@@ -12,10 +12,12 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
 @RequiredArgsConstructor
 @RequestMapping(AppUtils.BASE_URL + "/products")
+@Tag(name = "Shop - Product", description = "পণ্য তালিকা ও বিস্তারিত APIs")
 public class ProductResource {
 
     private final ProductService productService;

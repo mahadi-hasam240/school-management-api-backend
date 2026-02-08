@@ -17,10 +17,12 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
 @RequiredArgsConstructor
 @RequestMapping(AppUtils.BASE_URL + "/questions")
+@Tag(name = "Question / Masala", description = "প্রশ্ন ও মাসআলা জিজ্ঞাসা APIs")
 public class QuestionResource {
 
     private final QuestionService questionService;

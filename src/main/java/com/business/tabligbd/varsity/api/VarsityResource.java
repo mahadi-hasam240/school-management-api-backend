@@ -17,10 +17,12 @@ import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
 @RequiredArgsConstructor
 @RequestMapping(AppUtils.BASE_URL + "/varsities")
+@Tag(name = "Varsity", description = "বিশ্ববিদ্যালয় ব্যবস্থাপনা APIs")
 public class VarsityResource {
 
     private final VarsityService varsityService;

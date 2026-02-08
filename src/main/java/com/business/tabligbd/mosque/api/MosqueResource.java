@@ -15,10 +15,12 @@ import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
 @RequiredArgsConstructor
 @RequestMapping(AppUtils.BASE_URL + "/mosques")
+@Tag(name = "Mosque", description = "মসজিদ ব্যবস্থাপনা APIs")
 public class MosqueResource {
 
     private final MosqueService mosqueService;

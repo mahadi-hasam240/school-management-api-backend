@@ -17,12 +17,14 @@ import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 import java.time.LocalDateTime;
 
 @RestController
 @RequiredArgsConstructor
 @RequestMapping(AppUtils.BASE_URL + "/khuruj")
+@Tag(name = "Khuruj", description = "খুরুজ (বের হওয়া) ব্যবস্থাপনা APIs")
 public class KhurujResource {
 
     private final KhurujService khurujService;

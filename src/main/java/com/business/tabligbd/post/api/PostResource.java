@@ -17,10 +17,12 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
 @RequiredArgsConstructor
 @RequestMapping(AppUtils.BASE_URL + "/posts")
+@Tag(name = "Post", description = "পোস্ট ব্যবস্থাপনা APIs")
 public class PostResource {
 
     private final PostService postService;

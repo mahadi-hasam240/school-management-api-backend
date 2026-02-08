@@ -15,10 +15,12 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
 @RequiredArgsConstructor
 @RequestMapping(AppUtils.BASE_URL + "/comments")
+@Tag(name = "Comment", description = "মন্তব্য ব্যবস্থাপনা APIs")
 public class CommentResource {
 
     private final CommentService commentService;
