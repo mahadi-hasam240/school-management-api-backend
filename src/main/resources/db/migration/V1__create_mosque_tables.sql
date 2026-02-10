@@ -18,12 +18,16 @@ CREATE TABLE IF NOT EXISTS mosques (
 
     latitude        NUMERIC(10, 7),
     longitude       NUMERIC(10, 7),
+    geo_location_id NUMERIC(10),
 
     created_at      TIMESTAMP NOT NULL DEFAULT now(),
     updated_at      TIMESTAMP NULL DEFAULT now(),
     created_by      VARCHAR(120),
     updated_by      VARCHAR(120),
-    is_active       BOOLEAN NOT NULL DEFAULT TRUE
+    is_active       BOOLEAN NOT NULL DEFAULT TRUE,
+    CONSTRAINT fk_mosque_geo_location
+    FOREIGN KEY (geo_location_id) REFERENCES geo_locations(id)
+    ON DELETE CASCADE
     );
 
 CREATE INDEX IF NOT EXISTS idx_mosques_name
@@ -31,6 +35,8 @@ CREATE INDEX IF NOT EXISTS idx_mosques_name
 
 CREATE INDEX IF NOT EXISTS idx_mosques_district_city
     ON mosques (district, city);
+
+
 
 -- =========================
 -- mosque_prayer_times (1:1 shared PK, NOT BaseEntity)
