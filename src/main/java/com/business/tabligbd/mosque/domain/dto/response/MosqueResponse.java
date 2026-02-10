@@ -8,6 +8,7 @@ public record MosqueResponse(
         String address,
         String city,
         String district,
+        String halka,
         String description,
         String imam,
         String phoneNumber,

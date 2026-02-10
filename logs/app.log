@@ -1,0 +1,213 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.2)
+
+2026-02-07T20:58:01.086+06:00  INFO 211035 --- [tabligbd-api-service] [           main] c.business.tabligbd.TabligBdApplication  : Starting TabligBdApplication v0.0.1-SNAPSHOT using Java 21.0.7 with PID 211035 (/home/bjit/Documents/Personal-code/tabligbd/backend-api-service/backend-api-service/target/tabligBd-0.0.1-SNAPSHOT.jar started by bjit in /home/bjit/Documents/Personal-code/tabligbd/backend-api-service/backend-api-service)
+2026-02-07T20:58:01.090+06:00  INFO 211035 --- [tabligbd-api-service] [           main] c.business.tabligbd.TabligBdApplication  : The following 1 profile is active: "alpha"
+2026-02-07T20:58:02.465+06:00  INFO 211035 --- [tabligbd-api-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8099 (http)
+2026-02-07T20:58:02.481+06:00  INFO 211035 --- [tabligbd-api-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-02-07T20:58:02.481+06:00  INFO 211035 --- [tabligbd-api-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-02-07T20:58:02.510+06:00  INFO 211035 --- [tabligbd-api-service] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1365 ms
+2026-02-07T20:58:02.960+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.s.classpath.ClassPathScanner     : Scanning for classpath resources at 'classpath:db/callback' ...
+2026-02-07T20:58:02.961+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.s.classpath.ClassPathScanner     : Determining location urls for classpath:db/callback using ClassLoader org.springframework.boot.loader.launch.LaunchedClassLoader@568db2f2 ...
+2026-02-07T20:58:02.961+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.s.classpath.ClassPathScanner     : Unable to resolve location classpath:db/callback.
+2026-02-07T20:58:02.961+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.s.classpath.ClassPathScanner     : Scanning for classpath resources at 'classpath:db/migration' ...
+2026-02-07T20:58:02.961+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.s.classpath.ClassPathScanner     : Determining location urls for classpath:db/migration using ClassLoader org.springframework.boot.loader.launch.LaunchedClassLoader@568db2f2 ...
+2026-02-07T20:58:02.962+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.s.classpath.ClassPathScanner     : Scanning URL: jar:nested:/home/bjit/Documents/Personal-code/tabligbd/backend-api-service/backend-api-service/target/tabligBd-0.0.1-SNAPSHOT.jar/!BOOT-INF/classes/!/db/migration
+2026-02-07T20:58:02.964+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.s.classpath.ClassPathScanner     : Found resource: db/migration/
+2026-02-07T20:58:02.965+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.s.classpath.ClassPathScanner     : Found resource: db/migration/V1__create_mosque_tables.sql
+2026-02-07T20:58:02.965+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.s.classpath.ClassPathScanner     : Found resource: db/migration/V2__seed_sample_mosque.sql
+2026-02-07T20:58:02.965+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.s.classpath.ClassPathScanner     : Found resource: db/migration/V3__create_varsity_tables.sql
+2026-02-07T20:58:02.965+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.s.classpath.ClassPathScanner     : Found resource: db/migration/V4__seed_sample_varsity.sql
+2026-02-07T20:58:02.965+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.s.classpath.ClassPathScanner     : Found resource: db/migration/V5__create_takaja_tables.sql
+2026-02-07T20:58:02.965+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.s.classpath.ClassPathScanner     : Found resource: db/migration/V6__seed_sample_takaja.sql
+2026-02-07T20:58:02.965+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.s.classpath.ClassPathScanner     : Found resource: db/migration/V7__add_halka_to_mosque.sql
+2026-02-07T20:58:02.965+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.s.classpath.ClassPathScanner     : Found resource: db/migration/V8__create_post_tables.sql
+2026-02-07T20:58:02.965+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.s.classpath.ClassPathScanner     : Found resource: db/migration/V9__seed_sample_posts.sql
+2026-02-07T20:58:02.966+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.s.classpath.ClassPathScanner     : Scanning for classpath resources at 'classpath:db/migration' ...
+2026-02-07T20:58:02.966+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.s.classpath.ClassPathScanner     : Determining location urls for classpath:db/migration using ClassLoader org.springframework.boot.loader.launch.LaunchedClassLoader@568db2f2 ...
+2026-02-07T20:58:02.967+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.s.classpath.ClassPathScanner     : Scanning URL: jar:nested:/home/bjit/Documents/Personal-code/tabligbd/backend-api-service/backend-api-service/target/tabligBd-0.0.1-SNAPSHOT.jar/!BOOT-INF/classes/!/db/migration
+2026-02-07T20:58:02.967+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.s.classpath.ClassPathScanner     : Found resource: db/migration/
+2026-02-07T20:58:02.967+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.s.classpath.ClassPathScanner     : Found resource: db/migration/V1__create_mosque_tables.sql
+2026-02-07T20:58:02.967+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.s.classpath.ClassPathScanner     : Found resource: db/migration/V2__seed_sample_mosque.sql
+2026-02-07T20:58:02.967+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.s.classpath.ClassPathScanner     : Found resource: db/migration/V3__create_varsity_tables.sql
+2026-02-07T20:58:02.967+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.s.classpath.ClassPathScanner     : Found resource: db/migration/V4__seed_sample_varsity.sql
+2026-02-07T20:58:02.967+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.s.classpath.ClassPathScanner     : Found resource: db/migration/V5__create_takaja_tables.sql
+2026-02-07T20:58:02.967+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.s.classpath.ClassPathScanner     : Found resource: db/migration/V6__seed_sample_takaja.sql
+2026-02-07T20:58:02.967+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.s.classpath.ClassPathScanner     : Found resource: db/migration/V7__add_halka_to_mosque.sql
+2026-02-07T20:58:02.967+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.s.classpath.ClassPathScanner     : Found resource: db/migration/V8__create_post_tables.sql
+2026-02-07T20:58:02.968+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.s.classpath.ClassPathScanner     : Found resource: db/migration/V9__seed_sample_posts.sql
+2026-02-07T20:58:02.968+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.s.classpath.ClassPathScanner     : Scanning for classes at classpath:db/migration
+2026-02-07T20:58:02.971+06:00  WARN 211035 --- [tabligbd-api-service] [           main] com.zaxxer.hikari.HikariConfig           : HikariPool-1 - idleTimeout is close to or more than maxLifetime, disabling it.
+2026-02-07T20:58:02.971+06:00  INFO 211035 --- [tabligbd-api-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-02-07T20:58:03.208+06:00  INFO 211035 --- [tabligbd-api-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@57b9389f
+2026-02-07T20:58:03.209+06:00  INFO 211035 --- [tabligbd-api-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-02-07T20:58:03.231+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/ (filename: )
+2026-02-07T20:58:03.231+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.resource.ResourceNameValidator   : Validating V1__create_mosque_tables.sql
+2026-02-07T20:58:03.232+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.resource.ResourceNameValidator   : Validating V3__create_varsity_tables.sql
+2026-02-07T20:58:03.233+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.resource.ResourceNameValidator   : Validating V6__seed_sample_takaja.sql
+2026-02-07T20:58:03.233+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.resource.ResourceNameValidator   : Validating V4__seed_sample_varsity.sql
+2026-02-07T20:58:03.233+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.resource.ResourceNameValidator   : Validating V5__create_takaja_tables.sql
+2026-02-07T20:58:03.233+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.resource.ResourceNameValidator   : Validating V7__add_halka_to_mosque.sql
+2026-02-07T20:58:03.233+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.resource.ResourceNameValidator   : Validating V8__create_post_tables.sql
+2026-02-07T20:58:03.233+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.resource.ResourceNameValidator   : Validating V9__seed_sample_posts.sql
+2026-02-07T20:58:03.233+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.resource.ResourceNameValidator   : Validating V2__seed_sample_mosque.sql
+2026-02-07T20:58:03.240+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.database.DatabaseTypeRegister    : Multiple databases found that handle url 'jdbc:postgresql://localhost:5432/postgres?currentSchema=tabligbd': CockroachDB,PostgreSQL
+2026-02-07T20:58:03.240+06:00  INFO 211035 --- [tabligbd-api-service] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:5432/postgres?currentSchema=tabligbd (PostgreSQL 16.11)
+2026-02-07T20:58:03.240+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] org.flywaydb.core.FlywayExecutor         : Database Type: PostgreSQL
+2026-02-07T20:58:03.241+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] org.flywaydb.core.FlywayExecutor         : Driver: PostgreSQL JDBC Driver 42.7.9
+2026-02-07T20:58:03.241+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] org.flywaydb.core.FlywayExecutor         : DDL Transactions Supported: true
+2026-02-07T20:58:03.242+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.s.SchemaHistoryFactory           : Schemas: 
+2026-02-07T20:58:03.243+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.s.SchemaHistoryFactory           : Default schema: null
+2026-02-07T20:58:03.260+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] org.flywaydb.core.FlywayExecutor         : Scanning for script callbacks ...
+2026-02-07T20:58:03.262+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/ (filename: )
+2026-02-07T20:58:03.264+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.i.c.SqlScriptCallbackFactory       : Scanning for SQL callbacks ...
+2026-02-07T20:58:03.264+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/ (filename: )
+2026-02-07T20:58:03.275+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.command.DbValidate     : Validating migrations ...
+2026-02-07T20:58:03.278+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.a.c.ClassicConfiguration           : CherryPickConfigurationExtension not found
+2026-02-07T20:58:03.279+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/ (filename: )
+2026-02-07T20:58:03.294+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/V1__create_mosque_tables.sql (filename: V1__create_mosque_tables.sql)
+2026-02-07T20:58:03.294+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/ (filename: )
+2026-02-07T20:58:03.294+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/V3__create_varsity_tables.sql (filename: V3__create_varsity_tables.sql)
+2026-02-07T20:58:03.294+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/V6__seed_sample_takaja.sql (filename: V6__seed_sample_takaja.sql)
+2026-02-07T20:58:03.294+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/V4__seed_sample_varsity.sql (filename: V4__seed_sample_varsity.sql)
+2026-02-07T20:58:03.294+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/V5__create_takaja_tables.sql (filename: V5__create_takaja_tables.sql)
+2026-02-07T20:58:03.294+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/V7__add_halka_to_mosque.sql (filename: V7__add_halka_to_mosque.sql)
+2026-02-07T20:58:03.294+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/V8__create_post_tables.sql (filename: V8__create_post_tables.sql)
+2026-02-07T20:58:03.294+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/V9__seed_sample_posts.sql (filename: V9__seed_sample_posts.sql)
+2026-02-07T20:58:03.294+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/V2__seed_sample_mosque.sql (filename: V2__seed_sample_mosque.sql)
+2026-02-07T20:58:03.295+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/V1__create_mosque_tables.sql (filename: V1__create_mosque_tables.sql)
+2026-02-07T20:58:03.295+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/ (filename: )
+2026-02-07T20:58:03.295+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/V3__create_varsity_tables.sql (filename: V3__create_varsity_tables.sql)
+2026-02-07T20:58:03.295+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/V6__seed_sample_takaja.sql (filename: V6__seed_sample_takaja.sql)
+2026-02-07T20:58:03.295+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/V4__seed_sample_varsity.sql (filename: V4__seed_sample_varsity.sql)
+2026-02-07T20:58:03.296+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/V5__create_takaja_tables.sql (filename: V5__create_takaja_tables.sql)
+2026-02-07T20:58:03.296+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/V7__add_halka_to_mosque.sql (filename: V7__add_halka_to_mosque.sql)
+2026-02-07T20:58:03.296+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/V8__create_post_tables.sql (filename: V8__create_post_tables.sql)
+2026-02-07T20:58:03.296+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/V9__seed_sample_posts.sql (filename: V9__seed_sample_posts.sql)
+2026-02-07T20:58:03.296+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/V2__seed_sample_mosque.sql (filename: V2__seed_sample_mosque.sql)
+2026-02-07T20:58:03.296+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/ (filename: )
+2026-02-07T20:58:03.297+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/V1__create_mosque_tables.sql (filename: V1__create_mosque_tables.sql)
+2026-02-07T20:58:03.297+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/ (filename: )
+2026-02-07T20:58:03.297+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/V3__create_varsity_tables.sql (filename: V3__create_varsity_tables.sql)
+2026-02-07T20:58:03.297+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/V6__seed_sample_takaja.sql (filename: V6__seed_sample_takaja.sql)
+2026-02-07T20:58:03.298+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/V4__seed_sample_varsity.sql (filename: V4__seed_sample_varsity.sql)
+2026-02-07T20:58:03.298+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/V5__create_takaja_tables.sql (filename: V5__create_takaja_tables.sql)
+2026-02-07T20:58:03.298+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/V7__add_halka_to_mosque.sql (filename: V7__add_halka_to_mosque.sql)
+2026-02-07T20:58:03.298+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/V8__create_post_tables.sql (filename: V8__create_post_tables.sql)
+2026-02-07T20:58:03.298+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/V9__seed_sample_posts.sql (filename: V9__seed_sample_posts.sql)
+2026-02-07T20:58:03.298+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/V2__seed_sample_mosque.sql (filename: V2__seed_sample_mosque.sql)
+2026-02-07T20:58:03.298+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/V1__create_mosque_tables.sql (filename: V1__create_mosque_tables.sql)
+2026-02-07T20:58:03.298+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/ (filename: )
+2026-02-07T20:58:03.298+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/V3__create_varsity_tables.sql (filename: V3__create_varsity_tables.sql)
+2026-02-07T20:58:03.298+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/V6__seed_sample_takaja.sql (filename: V6__seed_sample_takaja.sql)
+2026-02-07T20:58:03.298+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/V4__seed_sample_varsity.sql (filename: V4__seed_sample_varsity.sql)
+2026-02-07T20:58:03.298+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/V5__create_takaja_tables.sql (filename: V5__create_takaja_tables.sql)
+2026-02-07T20:58:03.298+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/V7__add_halka_to_mosque.sql (filename: V7__add_halka_to_mosque.sql)
+2026-02-07T20:58:03.298+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/V8__create_post_tables.sql (filename: V8__create_post_tables.sql)
+2026-02-07T20:58:03.298+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/V9__seed_sample_posts.sql (filename: V9__seed_sample_posts.sql)
+2026-02-07T20:58:03.299+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.scanner.Scanner        : Filtering out resource: db/migration/V2__seed_sample_mosque.sql (filename: V2__seed_sample_mosque.sql)
+2026-02-07T20:58:03.320+06:00  INFO 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 9 migrations (execution time 00:00.043s)
+2026-02-07T20:58:03.324+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.command.DbSchemas      : Skipping creation of existing schema: "tabligbd"
+2026-02-07T20:58:03.368+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] o.f.c.a.c.ClassicConfiguration           : CherryPickConfigurationExtension not found
+2026-02-07T20:58:03.372+06:00  INFO 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "tabligbd": 9
+2026-02-07T20:58:03.377+06:00  INFO 211035 --- [tabligbd-api-service] [           main] o.f.core.internal.command.DbMigrate      : Schema "tabligbd" is up to date. No migration necessary.
+2026-02-07T20:58:03.387+06:00 DEBUG 211035 --- [tabligbd-api-service] [           main] org.flywaydb.core.FlywayExecutor         : Memory usage: 24 of 68M
+2026-02-07T20:58:04.025+06:00  INFO 211035 --- [tabligbd-api-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-07T20:58:05.208+06:00  INFO 211035 --- [tabligbd-api-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-02-07T20:58:07.246+06:00  INFO 211035 --- [tabligbd-api-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8099 (http) with context path '/'
+2026-02-07T20:58:07.256+06:00  INFO 211035 --- [tabligbd-api-service] [           main] c.business.tabligbd.TabligBdApplication  : Started TabligBdApplication in 6.783 seconds (process running for 7.425)
+2026-02-07T20:59:15.441+06:00  INFO 211035 --- [tabligbd-api-service] [nio-8099-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-02-07T20:59:15.486+06:00 ERROR 211035 --- [tabligbd-api-service] [nio-8099-exec-1] c.b.t.c.handler.GlobalExceptionHandler   : Unhandled exception
+
+org.springframework.web.servlet.resource.NoResourceFoundException: No static resource api/v1/posts for request '/api/v1/posts'.
+	at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:527) ~[spring-webmvc-7.0.3.jar!/:7.0.3]
+	at org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter.handle(HttpRequestHandlerAdapter.java:50) ~[spring-webmvc-7.0.3.jar!/:7.0.3]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963) ~[spring-webmvc-7.0.3.jar!/:7.0.3]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866) ~[spring-webmvc-7.0.3.jar!/:7.0.3]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1003) ~[spring-webmvc-7.0.3.jar!/:7.0.3]
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:892) ~[spring-webmvc-7.0.3.jar!/:7.0.3]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874) ~[spring-webmvc-7.0.3.jar!/:7.0.3]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:128) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:53) ~[tomcat-embed-websocket-11.0.15.jar!/:na]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:107) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-7.0.3.jar!/:7.0.3]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.3.jar!/:7.0.3]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:107) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-7.0.3.jar!/:7.0.3]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.3.jar!/:7.0.3]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:107) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199) ~[spring-web-7.0.3.jar!/:7.0.3]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.3.jar!/:7.0.3]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:107) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:165) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:113) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:83) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:72) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:341) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1778) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:946) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:480) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:57) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+
+2026-02-07T21:00:07.292+06:00 ERROR 211035 --- [tabligbd-api-service] [nio-8099-exec-2] c.b.t.c.handler.GlobalExceptionHandler   : Unhandled exception
+
+org.springframework.web.servlet.resource.NoResourceFoundException: No static resource api/v1/posts for request '/api/v1/posts'.
+	at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:527) ~[spring-webmvc-7.0.3.jar!/:7.0.3]
+	at org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter.handle(HttpRequestHandlerAdapter.java:50) ~[spring-webmvc-7.0.3.jar!/:7.0.3]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963) ~[spring-webmvc-7.0.3.jar!/:7.0.3]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866) ~[spring-webmvc-7.0.3.jar!/:7.0.3]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1003) ~[spring-webmvc-7.0.3.jar!/:7.0.3]
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:892) ~[spring-webmvc-7.0.3.jar!/:7.0.3]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874) ~[spring-webmvc-7.0.3.jar!/:7.0.3]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:128) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:53) ~[tomcat-embed-websocket-11.0.15.jar!/:na]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:107) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-7.0.3.jar!/:7.0.3]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.3.jar!/:7.0.3]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:107) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-7.0.3.jar!/:7.0.3]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.3.jar!/:7.0.3]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:107) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199) ~[spring-web-7.0.3.jar!/:7.0.3]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.3.jar!/:7.0.3]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:107) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:165) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:113) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:83) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:72) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:341) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:397) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1778) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:946) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:480) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:57) ~[tomcat-embed-core-11.0.15.jar!/:na]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+
+2026-02-07T21:07:21.558+06:00  INFO 211035 --- [tabligbd-api-service] [ionShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-02-07T21:07:21.569+06:00  INFO 211035 --- [tabligbd-api-service] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-02-07T21:07:21.585+06:00  INFO 211035 --- [tabligbd-api-service] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-02-07T21:07:21.591+06:00  INFO 211035 --- [tabligbd-api-service] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-02-07T21:07:21.595+06:00  INFO 211035 --- [tabligbd-api-service] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

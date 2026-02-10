@@ -36,6 +36,9 @@ public class Mosque extends BaseEntity{
     @Column(length = 120)
     private String district;
 
+    @Column(length = 120)
+    private String halka;
+
     @Column(columnDefinition = "text")
     private String description;
 

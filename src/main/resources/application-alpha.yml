@@ -49,6 +49,15 @@ spring:
       init:
         mode: never
 
+# SpringDoc OpenAPI / Swagger
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: method
+
 # ===============================
 # = Logging Configuration
 # ===============================

@@ -20,6 +20,7 @@ public final class MosqueMapper {
         m.setAddress(req.address());
         m.setCity(req.city());
         m.setDistrict(req.district());
+        m.setHalka(req.halka());
         m.setDescription(req.description());
         m.setImam(req.imam());
         m.setPhoneNumber(req.phoneNumber());
@@ -91,6 +92,7 @@ public final class MosqueMapper {
                 m.getAddress(),
                 m.getCity(),
                 m.getDistrict(),
+                m.getHalka(),
                 m.getDescription(),
                 m.getImam(),
                 m.getPhoneNumber(),
