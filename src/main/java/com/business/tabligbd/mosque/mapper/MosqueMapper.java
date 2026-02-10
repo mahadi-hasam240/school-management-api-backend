@@ -4,9 +4,11 @@ import com.business.tabligbd.mosque.domain.dto.ContactPersonDto;
 import com.business.tabligbd.mosque.domain.dto.PrayerTimesDto;
 import com.business.tabligbd.mosque.domain.dto.TabligInfoDto;
 import com.business.tabligbd.mosque.domain.dto.request.MosqueCreateRequest;
+import com.business.tabligbd.mosque.domain.dto.response.MosqueDetailsResponse;
 import com.business.tabligbd.mosque.domain.dto.response.MosqueResponse;
 import com.business.tabligbd.mosque.domain.entity.*;
 
+import java.util.List;
 import java.util.stream.Collectors;
 
 public final class MosqueMapper {
@@ -84,33 +86,6 @@ public final class MosqueMapper {
     }
 
     public static MosqueResponse toResponse(Mosque m) {
-        PrayerTimesDto pt = null;
-        if (m.getPrayerTimes() != null) {
-            var p = m.getPrayerTimes();
-            pt = new PrayerTimesDto(p.getFajr(), p.getDhuhr(), p.getAsr(), p.getMaghrib(), p.getIsha(), p.getJummah());
-        }
-
-        TabligInfoDto ti = null;
-        if (m.getTabligInfo() != null) {
-            var t = m.getTabligInfo();
-            ti = new TabligInfoDto(
-                    t.getFiveKaj(), t.getMaxManStay(), t.getIsBuildingConcrete(),
-                    t.getIsForeignTabligJatamatCanStay(), t.getLanguageTranslator(),
-                    t.getPieRoom(), t.getBathRoom(), t.getToiletCount(),
-                    t.getHighCommodeToilet(), t.getIsAc(), t.getFemaleStayHouses(),
-                    t.getThreeChillaMember(), t.getOneChillaMember(),
-                    t.getMosqueTabligMember(), t.getStatus(),
-                    t.getMonthlyMaxJamatTakeWillingly(), t.getHelpByTabligMember(), t.getEkram(),
-                    t.getMaxThreeJamatKhuruj(), t.getDifferentLanguageCanSpeakFemale()
-            );
-        }
-
-        var facilities = m.getFacilities().stream().map(MosqueFacility::getFacility).toList();
-
-        var contacts = m.getContactPersons().stream()
-                .map(cp -> new ContactPersonDto(cp.getName(), cp.getPhone(), cp.getMaxPeriod()))
-                .collect(Collectors.toList());
-
         return new MosqueResponse(
                 m.getId(),
                 m.getName(),
@@ -122,14 +97,88 @@ public final class MosqueMapper {
                 m.getImam(),
                 m.getPhoneNumber(),
                 m.getLatitude(),
-                m.getLongitude(),
-                pt,
-                ti,
-                facilities,
-                contacts,
-                m.getCreatedAt(),
-                m.getUpdatedAt()
+                m.getLongitude()
         );
+    }
+
+    // details
+    public static MosqueDetailsResponse toDetails(Mosque m) {
+        return new MosqueDetailsResponse(
+                m.getId(),
+                m.getName(),
+                m.getAddress(),
+                m.getCity(),
+                m.getDistrict(),
+                m.getDescription(),
+                m.getImam(),
+                m.getPhoneNumber(),
+                m.getLatitude(),
+                m.getLongitude(),
+                mapPrayerTimes(m.getPrayerTimes()),
+                mapTabligh(m.getTabligInfo()),
+                mapContacts(m.getContactPersons()),
+                mapFacilities(m.getFacilities())
+        );
+    }
+
+    private static MosqueDetailsResponse.PrayerTimesDto mapPrayerTimes(MosquePrayerTimes pt) {
+        if (pt == null) return null;
+        return new MosqueDetailsResponse.PrayerTimesDto(
+                pt.getFajr(),
+                pt.getDhuhr(),
+                pt.getAsr(),
+                pt.getMaghrib(),
+                pt.getIsha(),
+                pt.getJummah()
+        );
+    }
+
+    private static MosqueDetailsResponse.TablighInfoDto mapTabligh(MosqueTabligInfo t) {
+        if (t == null) return null;
+        return new MosqueDetailsResponse.TablighInfoDto(
+                t.getFiveKaj(),
+                t.getMaxManStay(),
+                t.getIsBuildingConcrete(),
+                t.getIsForeignTabligJatamatCanStay(),
+                t.getLanguageTranslator(),
+                t.getPieRoom(),
+                t.getBathRoom(),
+                t.getToiletCount(),
+                t.getHighCommodeToilet(),
+                t.getIsAc(),
+                t.getFemaleStayHouses(),
+                t.getThreeChillaMember(),
+                t.getOneChillaMember(),
+                t.getMosqueTabligMember(),
+                t.getStatus(),
+                t.getMonthlyMaxJamatTakeWillingly(),
+                t.getHelpByTabligMember(),
+                t.getEkram(),
+                t.getMaxThreeJamatKhuruj(),
+                t.getDifferentLanguageCanSpeakFemale()
+        );
+    }
+
+    private static List<MosqueDetailsResponse.ContactPersonDto> mapContacts(List<MosqueContactPerson> cps) {
+        if (cps == null) return List.of();
+        return cps.stream()
+                .map(cp -> new MosqueDetailsResponse.ContactPersonDto(
+                        cp.getId(),
+                        cp.getName(),
+                        cp.getPhone(),
+                        cp.getMaxPeriod()
+                ))
+                .toList();
+    }
+
+    private static List<MosqueDetailsResponse.FacilityDto> mapFacilities(List<MosqueFacility> fs) {
+        if (fs == null) return List.of();
+        return fs.stream()
+                .map(f -> new MosqueDetailsResponse.FacilityDto(
+                        f.getId(),
+                        f.getFacility()
+                ))
+                .toList();
     }
 }
 

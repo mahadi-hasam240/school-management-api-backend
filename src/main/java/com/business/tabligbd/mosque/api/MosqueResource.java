@@ -4,6 +4,8 @@ import com.business.tabligbd.common.builder.ApiResponseBuilder;
 import com.business.tabligbd.common.response.ApiResponse;
 import com.business.tabligbd.common.response.PaginatedResponse;
 import com.business.tabligbd.mosque.domain.dto.request.MosqueCreateRequest;
+import com.business.tabligbd.mosque.domain.dto.request.MosqueUpdateRequest;
+import com.business.tabligbd.mosque.domain.dto.response.MosqueDetailsResponse;
 import com.business.tabligbd.mosque.domain.dto.response.MosqueResponse;
 import com.business.tabligbd.mosque.service.MosqueService;
 import com.business.tabligbd.mosque.utils.AppUtils;
@@ -31,9 +33,12 @@ public class MosqueResource {
         return ResponseEntity.ok(ApiResponseBuilder.success(mosqueService.create(request)));
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<MosqueResponse>> get(@PathVariable Long id) {
-        return ResponseEntity.ok(ApiResponseBuilder.success(mosqueService.getById(id)));
+    @PutMapping("/{id}")
+    public ResponseEntity<ApiResponse<MosqueResponse>> update(
+            @PathVariable Long id,
+            @Valid @RequestBody MosqueUpdateRequest request
+    ) {
+        return ResponseEntity.ok(ApiResponseBuilder.success(mosqueService.update(id, request)));
     }
 
     @GetMapping
@@ -76,4 +81,10 @@ public class MosqueResource {
         mosqueService.delete(id);
         ResponseEntity.ok(ApiResponseBuilder.success("Mosque deleted successfully"));
     }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ApiResponse<MosqueDetailsResponse>> get(@PathVariable Long id) {
+        return ResponseEntity.ok(ApiResponseBuilder.success(mosqueService.getDetailsById(id)));
+    }
+
 }
