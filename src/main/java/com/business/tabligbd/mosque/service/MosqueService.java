@@ -1,5 +1,6 @@
 package com.business.tabligbd.mosque.service;
 
+import com.business.tabligbd.common.exceptions.NotFoundException;
 import com.business.tabligbd.mosque.domain.dto.request.MosqueCreateRequest;
 import com.business.tabligbd.mosque.domain.dto.request.MosqueUpdateRequest;
 import com.business.tabligbd.mosque.domain.dto.response.MosqueDetailsResponse;
@@ -25,8 +26,14 @@ public class MosqueService {
 
     @Transactional(readOnly = true)
     public MosqueDetailsResponse getDetailsById(Long id) {
-        Mosque mosque = mosqueRepository.findDetailsById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Mosque not found with id: " + id));
+        // Step 1: Load Mosque + PrayerTimes + TabligInfo + ContactPersons
+        Mosque mosque = mosqueRepository.findWithContactsById(id)
+                .orElseThrow(() -> new NotFoundException("Mosque not found"));
+
+        // Step 2: Load Facilities into the same instance
+        mosqueRepository.findWithFacilitiesById(id);
+
+        // Step 3: Map to DTO (Mapper now finds all lists initialized)
         return MosqueMapper.toDetails(mosque);
     }
 
@@ -66,9 +73,14 @@ public class MosqueService {
     }
 
     @Transactional(readOnly = true)
-    public Page<MosqueResponse> search(String q, String district, String halka, String city, Pageable pageable) {
+    public Page<MosqueDetailsResponse> search(String q, String district, String halka, String city, Pageable pageable) {
         Specification<Mosque> spec = MosqueSpecification.buildSearchSpec(q, district, halka, city);
-        return mosqueRepository.findAll(spec, pageable).map(MosqueMapper::toResponse);
+        Page<Mosque> mosquePage = mosqueRepository.findAll(spec, pageable);
+        // 2. Map to Response
+        // If you need full details, ensure the mapper is called within @Transactional.
+        // To avoid N+1 issues, it's actually better to use the SUBSELECT fix
+        // in the Entity class (Option 1 from our previous conversation).
+        return mosquePage.map(MosqueMapper::toDetails);
     }
 
     @Transactional

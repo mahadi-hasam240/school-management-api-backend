@@ -1,15 +1,11 @@
 package com.business.tabligbd.mosque.mapper;
 
-import com.business.tabligbd.mosque.domain.dto.ContactPersonDto;
-import com.business.tabligbd.mosque.domain.dto.PrayerTimesDto;
-import com.business.tabligbd.mosque.domain.dto.TabligInfoDto;
 import com.business.tabligbd.mosque.domain.dto.request.MosqueCreateRequest;
 import com.business.tabligbd.mosque.domain.dto.response.MosqueDetailsResponse;
 import com.business.tabligbd.mosque.domain.dto.response.MosqueResponse;
 import com.business.tabligbd.mosque.domain.entity.*;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 public final class MosqueMapper {
     private MosqueMapper() {}

@@ -42,7 +42,7 @@ public class MosqueResource {
     }
 
     @GetMapping
-    public ResponseEntity<ApiResponse<PaginatedResponse<MosqueResponse>>> search(
+    public ResponseEntity<ApiResponse<PaginatedResponse<MosqueDetailsResponse>>> search(
             @RequestParam(required = false) String q,
             @RequestParam(required = false) String district,
             @RequestParam(required = false) String halka,
@@ -59,7 +59,7 @@ public class MosqueResource {
     }
 
     @GetMapping("/search")
-    public ResponseEntity<ApiResponse<PaginatedResponse<MosqueResponse>>> searchMosques(
+    public ResponseEntity<ApiResponse<PaginatedResponse<MosqueDetailsResponse>>> searchMosques(
             @RequestParam(required = false) String q,
             @RequestParam(required = false) String district,
             @RequestParam(required = false) String halka,

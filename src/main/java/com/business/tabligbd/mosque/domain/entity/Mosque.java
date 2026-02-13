@@ -1,10 +1,11 @@
 package com.business.tabligbd.mosque.domain.entity;
 
-import com.business.tabligbd.bdGeoLocation.domain.entity.BdWard;
 import com.business.tabligbd.bdGeoLocation.domain.entity.GeoLocation;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.Fetch;
+import org.hibernate.annotations.FetchMode;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -61,9 +62,11 @@ public class Mosque extends BaseEntity{
     private MosqueTabligInfo tabligInfo;
 
     @OneToMany(mappedBy = "mosque", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Fetch(FetchMode.SUBSELECT)
     private List<MosqueContactPerson> contactPersons = new ArrayList<>();
 
     @OneToMany(mappedBy = "mosque", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Fetch(FetchMode.SUBSELECT)
     private List<MosqueFacility> facilities = new ArrayList<>();
 
     @ManyToOne(fetch = FetchType.LAZY)

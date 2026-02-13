@@ -8,13 +8,11 @@ import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import java.util.Optional;
 
 public interface MosqueRepository extends JpaRepository<Mosque, Long>, JpaSpecificationExecutor<Mosque> {
-    // Full aggregate load for getById
-    @EntityGraph(attributePaths = {
-            "prayerTimes",
-            "tabligInfo",
-            "contactPersons",
-            "facilities"
-    })
-    Optional<Mosque> findDetailsById(Long id);
+    @EntityGraph(attributePaths = {"prayerTimes", "tabligInfo", "contactPersons"})
+    Optional<Mosque> findWithContactsById(Long id);
+
+    // Fetch the second collection (Hibernate merges this into the existing Mosque proxy)
+    @EntityGraph(attributePaths = {"facilities"})
+    Optional<Mosque> findWithFacilitiesById(Long id);
 }
 
